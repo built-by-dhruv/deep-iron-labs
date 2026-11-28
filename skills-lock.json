@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "skills": {
+    "add-mouse-driven-orbit": {
+      "source": "MengTo/Skills",
+      "commit": "f8c8cb84e456ab9ee2b8f9af902d3307684b2499",
+      "sourceType": "github",
+      "skillPath": "agent-skills/web-design/add-mouse-driven-orbit/SKILL.md",
+      "computedHash": "c703ec4f975ea449887a39c2009d3b490b65171a6b23f77b30be981e4fc19c26"
+    },
+    "agency-grid-layout-minimal": {
+      "source": "MengTo/Skills",
+      "commit": "f8c8cb84e456ab9ee2b8f9af902d3307684b2499",
+      "sourceType": "github",
+      "skillPath": "agent-skills/web-design/agency-grid-layout-minimal/SKILL.md",
+      "computedHash": "b0432ab3998fd17ad33143f2c490bcf507fc53527e179a8f04e8d891b53f1cbd"
+    },
+    "ambient-section-particles": {
+      "source": "MengTo/Skills",
+      "commit": "f8c8cb84e456ab9ee2b8f9af902d3307684b2499",
+      "sourceType": "github",
+      "skillPath": "agent-skills/web-design/ambient-section-particles/SKILL.md",
+      "computedHash": "6868961c3cfd755704c97a0f873a32a10aa138db18ef2b61fb1cf388d1ba0512"
+    },
+    "anatomy": {
+      "source": "wheresryan22/anatomy",
+      "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "a9a04fcc6d8e5e8229657523b02779954821b31d630617cdb6457dfd34cd0993"
+    },
+    "apple-design": {
+      "source": "emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "sourceType": "github",
+      "skillPath": "skills/apple-design/SKILL.md",
+      "computedHash": "163ba8b42c7d9d5ccb08674266d4727c9ec610b9d876c906b1f29ce5e0d933da"
+    },
+    "illustration-framed-panel": {
+      "source": "MengTo/Skills",
+      "commit": "f8c8cb84e456ab9ee2b8f9af902d3307684b2499",
+      "sourceType": "github",
+      "skillPath": "agent-skills/illustration/illustration-framed-panel/SKILL.md",
+      "computedHash": "ab546d5f9e2b5edec4c6fdbb7c0fba8a2969c0460e53a62aa8fbc909de3d9813"
+    },
+    "landing-page-design": {
+      "source": "elayadesign/ai-design-skills",
+      "commit": "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+      "sourceType": "github",
+      "skillPath": "skills/landing-page-design/SKILL.md",
+      "computedHash": "98fa8463d5fc56f969d52f24512366d66655271080cb67b43ca0790d8e951bc6"
+    },
+    "svg-animations": {
+      "source": "supermemoryai/skills",
+      "commit": "64e285d5a4a56c773e86c088af54524328b71c42",
+      "sourceType": "github",
+      "skillPath": "svg-animations/SKILL.md",
+      "computedHash": "83236c4e59c4b936eec6a611e66b23158a16a3eec088c7c8da630e510e26f987"
+    }
+  }
+}
