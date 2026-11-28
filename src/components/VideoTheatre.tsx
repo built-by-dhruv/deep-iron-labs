@@ -66,7 +66,7 @@ export function VideoTheatre({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="space-y-1">
             <p className="title-2 text-[var(--text-primary)]">{active.title}</p>
             <p className="caption-2 text-[var(--text-muted)]">
@@ -102,7 +102,7 @@ export function VideoTheatre({
                     setLoadedVideoId(null);
                   }}
                   aria-current={isCurrent ? "true" : undefined}
-                  className={`flex min-h-16 w-full items-start justify-between gap-3 px-4 py-4 text-left transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`flex min-h-16 w-full flex-col items-start justify-between gap-2.5 px-4 py-4 text-left transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:flex-row sm:gap-3 ${
                     isCurrent
                       ? "bg-[var(--bg-raised)]"
                       : "hover:bg-[var(--bg-raised)]/60"
@@ -132,7 +132,7 @@ export function VideoTheatre({
                       </p>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-md border border-[var(--border-dim)] bg-[var(--bg-void)] px-2 py-1 caption-4 text-[var(--accent-soft)]">
+                  <span className="ml-5 shrink-0 rounded-md border border-[var(--border-dim)] bg-[var(--bg-void)] px-2 py-1 caption-4 text-[var(--accent-soft)] sm:ml-0">
                     {video.useFor}
                   </span>
                 </button>

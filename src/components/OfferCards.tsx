@@ -19,11 +19,11 @@ export function OfferCards() {
           <section
             key={offer.id}
             id={idx === 0 ? "offers" : "private-ai"}
-            className={`scroll-mt-24 border-t border-[var(--border-dim)] py-20 sm:py-28 ${
+            className={`scroll-mt-24 border-t border-[var(--border-dim)] py-14 sm:py-28 ${
               isSecond ? "bg-[var(--bg-plate)]" : "bg-[var(--bg-void)]"
             }`}
           >
-            <SubtleReveal className="mx-auto grid max-w-7xl items-center gap-12 px-6 sm:px-8 lg:grid-cols-12">
+            <SubtleReveal className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12">
               <div
                 className={
                   isSecond ? "lg:order-2 lg:col-span-5" : "lg:col-span-5"

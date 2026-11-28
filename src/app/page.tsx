@@ -33,9 +33,9 @@ export default function HomePage() {
 
       <main id="main-content" tabIndex={-1} className="flex-1">
         {/* ── Hero 1: Software Integration ── */}
-        <section className="relative overflow-hidden pb-20 pt-14 sm:pb-28 sm:pt-20">
+        <section className="relative overflow-hidden pb-14 pt-8 sm:pb-28 sm:pt-20">
           <AmbientParticles />
-          <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-6 sm:px-8 lg:grid-cols-12">
+          <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-4 sm:gap-10 sm:px-8 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-5">
               <h1 className="heading-2 hero-heading-gradient">
                 {HERO_COPY.headlineA}
@@ -55,8 +55,8 @@ export default function HomePage() {
         </section>
 
         {/* ── Hero 2: Private AI ── */}
-        <section className="border-t border-[var(--border-dim)] bg-[var(--bg-plate)] py-20 sm:py-28">
-          <SubtleReveal className="mx-auto grid max-w-7xl items-center gap-10 px-6 sm:px-8 lg:grid-cols-12">
+        <section className="border-t border-[var(--border-dim)] bg-[var(--bg-plate)] py-14 sm:py-28">
+          <SubtleReveal className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:gap-10 sm:px-8 lg:grid-cols-12">
             <div className="lg:order-2 lg:col-span-5 space-y-6">
               <h2 className="heading-2 hero-heading-gradient">
                 {SECONDARY_HERO_COPY.headline}
@@ -87,9 +87,9 @@ export default function HomePage() {
         {/* ── Industry Context ── */}
         <section
           id="proof"
-          className="scroll-mt-24 border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-20 sm:py-24"
+          className="scroll-mt-24 border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-14 sm:py-24"
         >
-          <SubtleReveal className="mx-auto max-w-7xl space-y-12 px-6 sm:px-8">
+          <SubtleReveal className="mx-auto max-w-7xl space-y-8 px-4 sm:space-y-12 sm:px-8">
             <div className="max-w-[680px] space-y-3">
               <p className="caption-4 uppercase tracking-wider text-[var(--text-muted)]">
                 03 / CONTEXT
@@ -107,9 +107,9 @@ export default function HomePage() {
         <section
           id="faq"
           aria-labelledby="faq-heading"
-          className="scroll-mt-24 border-t border-[var(--border-dim)] bg-[var(--bg-plate)] py-20 sm:py-24"
+          className="scroll-mt-24 border-t border-[var(--border-dim)] bg-[var(--bg-plate)] py-14 sm:py-24"
         >
-          <SubtleReveal className="mx-auto grid max-w-7xl gap-12 px-6 sm:px-8 lg:grid-cols-12">
+          <SubtleReveal className="mx-auto grid max-w-7xl gap-8 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-4">
               <p className="caption-4 uppercase tracking-wider text-[var(--text-muted)]">
                 04 / FAQ
@@ -128,9 +128,9 @@ export default function HomePage() {
         {/* ── Final CTA ── */}
         <section
           id="final-cta"
-          className="scroll-mt-24 border-t border-[var(--border-dim)] bg-[var(--bg-warm)] py-24"
+          className="scroll-mt-24 border-t border-[var(--border-dim)] bg-[var(--bg-warm)] py-16 sm:py-24"
         >
-          <SubtleReveal className="mx-auto flex max-w-3xl flex-col items-center space-y-8 px-6 text-center sm:px-8">
+          <SubtleReveal className="mx-auto flex max-w-3xl flex-col items-center space-y-8 px-4 text-center sm:px-8">
             <h2 className="heading-2 text-[var(--text-primary)]">
               It&apos;s time to put AI to work.
             </h2>

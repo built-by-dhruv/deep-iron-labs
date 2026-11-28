@@ -58,9 +58,9 @@ export function TaglineReveal({ text }: { text: string }) {
   return (
     <section
       aria-label="Core promise"
-      className="border-t border-[var(--border-dim)] bg-[var(--bg-warm)] py-24"
+      className="border-t border-[var(--border-dim)] bg-[var(--bg-warm)] py-14 sm:py-24"
     >
-      <div ref={containerRef} className="mx-auto max-w-7xl px-6 sm:px-8">
+      <div ref={containerRef} className="mx-auto max-w-7xl px-4 sm:px-8">
         <p className="heading-3 max-w-[780px] leading-tight">
           {words.map((word, index) => {
             const isRevealed = prefersReduced || index < revealedCount;

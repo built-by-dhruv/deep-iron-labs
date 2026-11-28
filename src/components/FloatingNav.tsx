@@ -14,24 +14,29 @@ export function FloatingNav() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [menuOpen]);
 
   return (
     <>
-      <header className="sticky top-4 z-40 mx-auto w-fit max-w-[calc(100vw-2rem)] px-2">
-        <div className="flex items-center gap-4 rounded-2xl border border-[var(--border-dim)] bg-[#181818]/85 px-3 py-2 backdrop-blur-xl sm:gap-6 sm:px-4">
+      <header className="sticky top-3 z-40 mx-auto w-[calc(100%-1.5rem)] max-w-[calc(100vw-1.5rem)] sm:top-4 sm:w-fit sm:px-2">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-dim)] bg-[#181818]/85 px-3 py-2 backdrop-blur-xl sm:justify-start sm:gap-6 sm:px-4">
           <a
             href="#top"
             className="inline-flex min-h-10 items-center gap-2 title-3 text-[var(--text-primary)]"
           >
             <span
               aria-hidden="true"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-ink)]"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-ink)]"
             >
               <Lightning weight="fill" className="h-4 w-4" />
             </span>
@@ -55,7 +60,7 @@ export function FloatingNav() {
           <div className="flex items-center gap-2">
             <a
               href="#final-cta"
-              className="button-sm inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3 py-2 text-[var(--accent-ink)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+              className="button-sm hidden min-h-10 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[var(--accent)] px-3 py-2 text-[var(--accent-ink)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[var(--accent-hover)] active:scale-[0.98] sm:inline-flex"
             >
               <span>Talk to Dhruv</span>
               <ArrowRight weight="bold" className="h-3.5 w-3.5" />
@@ -67,7 +72,7 @@ export function FloatingNav() {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-panel"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-dim)] bg-[var(--bg-raised)] text-[var(--text-primary)] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--border-mid)] md:hidden"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-dim)] bg-[var(--bg-raised)] text-[var(--text-primary)] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--border-mid)] md:hidden"
             >
               <span className="relative h-5 w-5">
                 <List
@@ -116,6 +121,22 @@ export function FloatingNav() {
               {item.label}
             </a>
           ))}
+
+          <a
+            href="#final-cta"
+            onClick={() => setMenuOpen(false)}
+            style={{
+              transitionDelay: menuOpen ? "180ms" : "0ms",
+            }}
+            className={`button-md mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-3 text-[var(--accent-ink)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
+              menuOpen
+                ? "translate-y-0 opacity-100"
+                : "translate-y-6 opacity-0"
+            }`}
+          >
+            <span>Talk to Dhruv</span>
+            <ArrowRight weight="bold" className="h-4 w-4" />
+          </a>
         </nav>
       </div>
     </>
