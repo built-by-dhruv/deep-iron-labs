@@ -130,7 +130,7 @@ export function CtaStrip({
           className="btn-primary button-md inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-[var(--accent-ink)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[var(--accent-hover)] active:scale-[0.98] sm:w-auto"
         >
           <Phone weight="fill" aria-hidden="true" className="h-4 w-4 shrink-0" />
-          <span>Call Dhruv</span>
+          <span>Call</span>
         </a>
 
         <a
@@ -139,7 +139,7 @@ export function CtaStrip({
           className="btn-secondary button-md inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-dim)] bg-[var(--bg-raised)] px-5 py-3 text-[var(--text-primary)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--border-mid)] hover:bg-[var(--bg-elevated)] active:scale-[0.98] sm:w-auto"
         >
           <EnvelopeSimple weight="regular" aria-hidden="true" className="h-4 w-4 shrink-0" />
-          <span>Email me</span>
+          <span>Email</span>
         </a>
       </div>
 

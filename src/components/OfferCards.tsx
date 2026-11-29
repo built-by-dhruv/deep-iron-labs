@@ -8,7 +8,6 @@ import {
   StaggerChild,
   ScaleIn,
 } from "@/components/MotionProvider";
-import { SpotlightCard } from "@/components/SpotlightCard";
 import { PlateBg, VoidBg } from "@/components/BackgroundLayers";
 import { LottieSparkBadge } from "@/components/LottieBackground";
 import {
@@ -35,8 +34,7 @@ export function OfferCards() {
             {isSecond ? <PlateBg /> : <VoidBg />}
 
             <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
-              <SpotlightCard className="p-6 sm:p-10 lg:p-12">
-                <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12">
+              <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12">
                   {/* Illustration — scales in with blur */}
                   <ScaleIn
                     delay={0.1}
@@ -116,8 +114,7 @@ export function OfferCards() {
                       />
                     </StaggerChild>
                   </StaggerParent>
-                </div>
-              </SpotlightCard>
+              </div>
             </div>
           </section>
         );

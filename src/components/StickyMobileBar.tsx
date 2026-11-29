@@ -61,7 +61,7 @@ export function StickyMobileBar() {
             className="btn-secondary button-sm inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border-dim)] bg-[var(--bg-raised)] px-2.5 py-2 text-[var(--text-primary)] active:scale-[0.98] sm:gap-2 sm:px-3"
           >
             <Phone weight="regular" aria-hidden="true" className="h-4 w-4 shrink-0" />
-            <span>Call Dhruv</span>
+            <span>Call</span>
           </a>
         </div>
       </div>
