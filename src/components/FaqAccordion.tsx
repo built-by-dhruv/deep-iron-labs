@@ -4,9 +4,13 @@ import type { FaqItem } from "@/lib/content";
 export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
   return (
     <div className="divide-y divide-[var(--border-dim)] border-y border-[var(--border-dim)]">
-      {items.map((item) => (
-        <details key={item.id} className="faq-item group">
-          <summary className="faq-summary title-2 flex min-h-14 cursor-pointer items-center justify-between gap-4 py-5 text-left text-[var(--text-primary)] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[var(--accent-soft)]">
+      {items.map((item, idx) => (
+        <details
+          key={item.id}
+          open={idx === 0}
+          className="faq-item group rounded-xl px-4 transition-colors duration-200 open:border-l-2 open:border-l-[var(--accent)] open:bg-[var(--bg-raised)]/45"
+        >
+          <summary className="faq-summary title-2 flex min-h-14 cursor-pointer items-center justify-between gap-4 rounded-lg py-5 text-left text-[var(--text-primary)] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[var(--accent-soft)]">
             <span>{item.question}</span>
             <CaretRight
               weight="bold"

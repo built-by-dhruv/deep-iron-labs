@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowSquareOut, Play } from "@phosphor-icons/react";
 import type { VideoEmbedItem } from "@/lib/content";
 
@@ -11,6 +11,7 @@ export function VideoTheatre({
 }) {
   const [selectedId, setSelectedId] = useState(videos[0]?.id ?? "");
   const [loadedVideoId, setLoadedVideoId] = useState<string | null>(null);
+  const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const active = videos.find((v) => v.id === selectedId) ?? videos[0];
   if (!active) return null;
@@ -21,6 +22,27 @@ export function VideoTheatre({
   const watchUrl = active.isShort
     ? `https://www.youtube.com/shorts/${active.youtubeId}`
     : `https://www.youtube.com/watch?v=${active.youtubeId}`;
+
+  const handleSelectVideo = (videoId: string) => {
+    setSelectedId(videoId);
+    // Preserve privacy-first click-to-load initially, but switch immediately once playback has started.
+    if (loadedVideoId !== null) {
+      setLoadedVideoId(videoId);
+    }
+  };
+
+  const handlePlaylistKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const nextIndex =
+      e.key === "ArrowDown"
+        ? (index + 1) % videos.length
+        : (index - 1 + videos.length) % videos.length;
+    buttonRefs.current[nextIndex]?.focus();
+  };
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
@@ -53,6 +75,10 @@ export function VideoTheatre({
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover opacity-75 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] group-hover:opacity-90"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20"
                 />
                 <span
                   aria-hidden="true"
@@ -91,17 +117,20 @@ export function VideoTheatre({
           Select a talk to load in the player:
         </p>
         <ul className="divide-y divide-[var(--border-dim)] overflow-hidden rounded-2xl border border-[var(--border-dim)] bg-[var(--bg-plate)]">
-          {videos.map((video) => {
+          {videos.map((video, index) => {
             const isCurrent = video.id === active.id;
+            const itemNumber = String(index + 1).padStart(2, "0");
             return (
               <li key={video.id}>
                 <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedId(video.id);
-                    setLoadedVideoId(null);
+                  ref={(el) => {
+                    buttonRefs.current[index] = el;
                   }}
+                  type="button"
+                  onClick={() => handleSelectVideo(video.id)}
+                  onKeyDown={(e) => handlePlaylistKeyDown(e, index)}
                   aria-current={isCurrent ? "true" : undefined}
+                  aria-pressed={isCurrent}
                   className={`flex min-h-16 w-full flex-col items-start justify-between gap-2.5 px-4 py-4 text-left transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:flex-row sm:gap-3 ${
                     isCurrent
                       ? "bg-[var(--bg-raised)]"
@@ -111,12 +140,14 @@ export function VideoTheatre({
                   <div className="flex items-start gap-3">
                     <span
                       aria-hidden="true"
-                      className={`mt-2 h-2 w-2 shrink-0 rounded-full ${
+                      className={`mt-0.5 w-6 shrink-0 font-mono caption-4 tabular-nums ${
                         isCurrent
-                          ? "bg-[var(--accent)]"
-                          : "bg-[var(--border-mid)]"
+                          ? "text-[var(--accent)]"
+                          : "text-[var(--text-muted)]"
                       }`}
-                    />
+                    >
+                      {itemNumber}
+                    </span>
                     <div className="space-y-1">
                       <p
                         className={`title-3 leading-snug ${
