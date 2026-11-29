@@ -70,7 +70,10 @@ export function McpBridgeIllustration() {
         <g transform="translate(104, 80)">
           <circle r="44" fill="none" stroke="#c9a24e" strokeWidth="1.5" strokeDasharray="10 8" className="flow-line-slow" />
           <circle r="20" fill="#131209" stroke="#c9a24e" strokeWidth="1.5" />
-          <path d="M0 -9 L2.5 -2.5 L9 0 L2.5 2.5 L0 9 L-2.5 2.5 L-9 0 L-2.5 -2.5 Z" fill="#c9a24e" className="pulse-node" />
+          <g transform="translate(-10, -10)" className="pulse-node">
+            <rect width="20" height="20" rx="5" fill="#c9a24e" />
+            <path d="M12 3.5 L6 11.2 H10.2 L8.2 16.5 L14 8.8 H9.8 Z" fill="#000000" />
+          </g>
         </g>
 
         {/* Right orbit (Software grid) */}

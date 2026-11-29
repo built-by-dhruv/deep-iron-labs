@@ -34,7 +34,6 @@ import {
   WarmBg,
 } from "@/components/BackgroundLayers";
 import { VantaBackground } from "@/components/VantaBackground";
-import { LottieSparkBadge } from "@/components/LottieBackground";
 
 export default function HomePage() {
   return (
@@ -61,13 +60,6 @@ export default function HomePage() {
 
             {/* Text side — staggered word + line reveals */}
             <StaggerParent className="space-y-7 lg:col-span-5" delay={0.1}>
-              <StaggerChild>
-                <p className="caption-4 inline-flex items-center gap-2 uppercase tracking-[0.2em] text-[var(--accent)]">
-                  <LottieSparkBadge className="h-5 w-5" />
-                  <span>Deep Iron Labs</span>
-                </p>
-              </StaggerChild>
-
               <StaggerChild>
                 <h1 className="heading-2 hero-heading-gradient">
                   {HERO_COPY.headlineA}
@@ -111,13 +103,6 @@ export default function HomePage() {
             {/* Text — stagger from right */}
             <StaggerParent className="space-y-7 lg:order-2 lg:col-span-5" delay={0.2}>
               <StaggerChild>
-                <p className="caption-4 inline-flex items-center gap-2 uppercase tracking-[0.2em] text-[var(--accent)]">
-                  <LottieSparkBadge className="h-5 w-5" />
-                  <span>Private AI</span>
-                </p>
-              </StaggerChild>
-
-              <StaggerChild>
                 <h2 className="heading-2 hero-heading-gradient">
                   {SECONDARY_HERO_COPY.headline}
                 </h2>
@@ -150,12 +135,7 @@ export default function HomePage() {
           <VoidBg />
 
           <div className="relative z-10 mx-auto max-w-7xl space-y-10 px-4 sm:space-y-14 sm:px-8">
-            <StaggerParent className="max-w-[680px] space-y-3">
-              <StaggerChild>
-                <p className="caption-4 uppercase tracking-[0.2em] text-[var(--accent)]">
-                  03 / CONTEXT
-                </p>
-              </StaggerChild>
+            <StaggerParent className="max-w-[680px]">
               <StaggerChild>
                 <h2 className="heading-3 text-[var(--text-primary)]">
                   Why sovereign AI and MCP
@@ -178,12 +158,7 @@ export default function HomePage() {
           <PlateBg />
 
           <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 sm:gap-14 sm:px-8 lg:grid-cols-12">
-            <StaggerParent className="space-y-3 lg:col-span-4">
-              <StaggerChild>
-                <p className="caption-4 uppercase tracking-[0.2em] text-[var(--accent)]">
-                  04 / FAQ
-                </p>
-              </StaggerChild>
+            <StaggerParent className="lg:col-span-4">
               <StaggerChild>
                 <h2 id="faq-heading" className="heading-3 text-[var(--text-primary)]">
                   Common questions
@@ -206,11 +181,6 @@ export default function HomePage() {
 
           <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center space-y-10 px-4 text-center sm:px-8">
             <StaggerParent className="space-y-5 text-center">
-              <StaggerChild>
-                <p className="caption-4 uppercase tracking-[0.2em] text-[var(--accent)]">
-                  Ready?
-                </p>
-              </StaggerChild>
               <StaggerChild>
                 <h2 className="heading-2 text-[var(--text-primary)]">
                   It&apos;s time to put AI to work.

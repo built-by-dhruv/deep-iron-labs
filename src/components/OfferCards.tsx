@@ -9,7 +9,6 @@ import {
   ScaleIn,
 } from "@/components/MotionProvider";
 import { PlateBg, VoidBg } from "@/components/BackgroundLayers";
-import { LottieSparkBadge } from "@/components/LottieBackground";
 import {
   McpBridgeIllustration,
   PrivateAiIllustration,
@@ -55,15 +54,9 @@ export function OfferCards() {
                     }`}
                   >
                     <StaggerChild>
-                      <div className="space-y-4">
-                        <p className="caption-4 inline-flex items-center gap-2 uppercase tracking-widest text-[var(--accent)]">
-                          <LottieSparkBadge className="h-4 w-4" />
-                          <span>{offer.eyebrow}</span>
-                        </p>
-                        <h2 className="heading-3 text-[var(--text-primary)]">
-                          {offer.title}
-                        </h2>
-                      </div>
+                      <h2 className="heading-3 text-[var(--text-primary)]">
+                        {offer.title}
+                      </h2>
                     </StaggerChild>
 
                     <StaggerChild className="space-y-4">

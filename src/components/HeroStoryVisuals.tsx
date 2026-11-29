@@ -54,11 +54,10 @@ export function SoftwareIntegrationVisual() {
           <rect x="0" y="0" width="116" height="92" rx="10" fill="#181818" stroke="#c9a24e" strokeWidth="1.5" />
           <rect x="0" y="0" width="116" height="22" rx="10" fill="#1f1a0f" />
           <line x1="0" y1="22" x2="116" y2="22" stroke="#2e2615" strokeWidth="1" />
-          <path
-            d="M14 6 L15.5 10 L19.5 11.5 L15.5 13 L14 17 L12.5 13 L8.5 11.5 L12.5 10 Z"
-            fill="#c9a24e"
-            className="pulse-node"
-          />
+          <g transform="translate(8, 4)" className="pulse-node">
+            <rect width="14" height="14" rx="3.5" fill="#c9a24e" />
+            <path d="M8.5 2.5 L4 8 H7.2 L5.8 11.5 L10 6 H6.8 Z" fill="#000000" />
+          </g>
           <text x="26" y="14.5" fill="#c9a24e" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700">
             AI ASSISTANT
           </text>
@@ -201,11 +200,10 @@ export function PrivateAiBuildingVisual() {
           <rect x="0" y="0" width="108" height="88" rx="10" fill="#181818" stroke="#c9a24e" strokeWidth="1.5" />
           <rect x="0" y="0" width="108" height="22" rx="10" fill="#1f1a0f" />
           <line x1="0" y1="22" x2="108" y2="22" stroke="#2e2615" strokeWidth="1" />
-          <path
-            d="M14 6 L15.5 10 L19.5 11.5 L15.5 13 L14 17 L12.5 13 L8.5 11.5 L12.5 10 Z"
-            fill="#c9a24e"
-            className="pulse-node"
-          />
+          <g transform="translate(8, 4)" className="pulse-node">
+            <rect width="14" height="14" rx="3.5" fill="#c9a24e" />
+            <path d="M8.5 2.5 L4 8 H7.2 L5.8 11.5 L10 6 H6.8 Z" fill="#000000" />
+          </g>
           <text x="25" y="14.5" fill="#c9a24e" fontSize="9.5" fontFamily="var(--font-mono)" fontWeight="700">
             PRIVATE AI
           </text>
