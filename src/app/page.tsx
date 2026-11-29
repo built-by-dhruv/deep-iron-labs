@@ -100,7 +100,6 @@ export default function HomePage() {
         {/* ── Hero 2: Private AI ── */}
         <section className="relative overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-plate)] py-16 sm:py-32">
           <PlateBg flip />
-          <VantaBackground variant="halo" opacity={0.48} />
 
           <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12">
 
