@@ -24,6 +24,7 @@ import {
   SplitReveal,
 } from "@/components/MotionProvider";
 import { OfferCards } from "@/components/OfferCards";
+import { ScrollProgress } from "@/components/ScrollProgress";
 import { TaglineReveal } from "@/components/TaglineReveal";
 import { VideoTheatre } from "@/components/VideoTheatre";
 import {
@@ -45,6 +46,7 @@ export default function HomePage() {
         Skip to content
       </a>
 
+      <ScrollProgress />
       <FloatingNav />
 
       <main id="main-content" tabIndex={-1} className="flex-1">
@@ -79,7 +81,12 @@ export default function HomePage() {
               </StaggerChild>
 
               <StaggerChild>
-                <HeroActionLink label="Connect my software" variant="mcp" />
+                <div className="space-y-3">
+                  <HeroActionLink label="Connect my software" variant="mcp" />
+                  <p className="caption-2 text-[var(--text-muted)]">
+                    {HERO_COPY.microline}
+                  </p>
+                </div>
               </StaggerChild>
             </StaggerParent>
 
@@ -212,6 +219,11 @@ export default function HomePage() {
                   It&apos;s time to put AI to work.
                 </h2>
               </StaggerChild>
+              <StaggerChild>
+                <p className="body-3 mx-auto max-w-[46ch] text-[var(--text-secondary)]">
+                  Direct conversation with Dhruv — no obligation, no sales team, replies same day.
+                </p>
+              </StaggerChild>
             </StaggerParent>
 
             <FadeUp delay={0.2}>
@@ -229,6 +241,13 @@ export default function HomePage() {
           <p className="caption-2 text-[var(--text-muted)]">Private AI &amp; Business Software Integration</p>
           <span aria-hidden="true" className="hidden text-[var(--border-mid)] sm:inline">&middot;</span>
           <p className="caption-5 text-[var(--text-muted)]">&copy; 2026</p>
+          <span aria-hidden="true" className="hidden text-[var(--border-mid)] sm:inline">&middot;</span>
+          <a
+            href="#top"
+            className="caption-1 inline-flex min-h-11 items-center rounded-lg px-2.5 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent)]"
+          >
+            Back to top
+          </a>
         </div>
       </footer>
     </div>

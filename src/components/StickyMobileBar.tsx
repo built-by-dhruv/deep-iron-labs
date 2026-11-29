@@ -1,15 +1,46 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Phone, WhatsappLogo } from "@phosphor-icons/react";
 import { getCallHref, getWhatsAppHref, trackCtaEvent } from "@/lib/contact";
 
 export function StickyMobileBar() {
+  const [pastHero, setPastHero] = useState(false);
+  const [finalCtaVisible, setFinalCtaVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setPastHero(window.scrollY > 420);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const finalCta = document.getElementById("final-cta");
+    let observer: IntersectionObserver | undefined;
+    if (finalCta) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          setFinalCtaVisible(entry.isIntersecting);
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(finalCta);
+    }
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      observer?.disconnect();
+    };
+  }, []);
+
+  const showDesktopPill = pastHero && !finalCtaVisible;
+
   return (
     <>
       <div
         role="region"
         aria-label="Quick contact actions"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-dim)] bg-[#181818]/95 px-3 py-3 backdrop-blur-xl md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-dim)] bg-[#181818]/95 px-3 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.45)] backdrop-blur-xl md:hidden"
       >
         <div className="mx-auto grid max-w-lg grid-cols-2 gap-2.5 pb-[env(safe-area-inset-bottom)] sm:gap-3">
           <a
@@ -35,11 +66,19 @@ export function StickyMobileBar() {
         </div>
       </div>
 
-      <div className="fixed bottom-6 right-6 z-40 hidden md:block">
+      <div
+        aria-hidden={!showDesktopPill}
+        className={`fixed bottom-6 right-6 z-40 hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:block ${
+          showDesktopPill
+            ? "pointer-events-auto translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-4 opacity-0"
+        }`}
+      >
         <a
           href={getWhatsAppHref("default")}
           target="_blank"
           rel="noopener noreferrer"
+          tabIndex={showDesktopPill ? 0 : -1}
           onClick={() => trackCtaEvent("cta_whatsapp", "desktop_floating")}
           className="btn-primary button-sm inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-3 text-[var(--accent-ink)] shadow-[0_8px_24px_rgba(0,0,0,0.65)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[var(--accent-hover)] active:scale-[0.98]"
         >
