@@ -98,7 +98,7 @@ export default function HomePage() {
         </section>
 
         {/* ── Hero 2: Private AI ── */}
-        <section className="relative overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-plate)] py-16 sm:py-32">
+        <section className="relative overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-16 sm:py-32">
           <PlateBg flip />
 
           <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12">
@@ -148,7 +148,6 @@ export default function HomePage() {
           className="relative scroll-mt-24 overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-14 sm:py-24"
         >
           <VoidBg />
-          <VantaBackground variant="dots" opacity={0.42} />
 
           <div className="relative z-10 mx-auto max-w-7xl space-y-10 px-4 sm:space-y-14 sm:px-8">
             <StaggerParent className="max-w-[680px] space-y-3">
@@ -174,7 +173,7 @@ export default function HomePage() {
         <section
           id="faq"
           aria-labelledby="faq-heading"
-          className="relative scroll-mt-24 overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-plate)] py-14 sm:py-24"
+          className="relative scroll-mt-24 overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-14 sm:py-24"
         >
           <PlateBg />
 
@@ -201,10 +200,9 @@ export default function HomePage() {
         {/* ── Final CTA ── */}
         <section
           id="final-cta"
-          className="relative scroll-mt-24 overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-warm)] py-20 sm:py-32"
+          className="relative scroll-mt-24 overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-20 sm:py-32"
         >
           <WarmBg />
-          <VantaBackground variant="fog" opacity={0.7} />
 
           <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center space-y-10 px-4 text-center sm:px-8">
             <StaggerParent className="space-y-5 text-center">

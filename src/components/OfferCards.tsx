@@ -10,10 +10,7 @@ import {
 } from "@/components/MotionProvider";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { PlateBg, VoidBg } from "@/components/BackgroundLayers";
-import {
-  LottieOrbitalBackground,
-  LottieSparkBadge,
-} from "@/components/LottieBackground";
+import { LottieSparkBadge } from "@/components/LottieBackground";
 import {
   McpBridgeIllustration,
   PrivateAiIllustration,
@@ -32,13 +29,10 @@ export function OfferCards() {
           <section
             key={offer.id}
             id={idx === 0 ? "offers" : "private-ai"}
-            className={`relative scroll-mt-24 overflow-hidden border-t border-[var(--border-dim)] py-14 sm:py-28 ${
-              isSecond ? "bg-[var(--bg-plate)]" : "bg-[var(--bg-void)]"
-            }`}
+            className="relative scroll-mt-24 overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-14 sm:py-28"
           >
-            {/* Per-section background */}
+            {/* Unified section background */}
             {isSecond ? <PlateBg /> : <VoidBg />}
-            <LottieOrbitalBackground opacity={isSecond ? 0.55 : 0.7} />
 
             <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
               <SpotlightCard className="p-6 sm:p-10 lg:p-12">

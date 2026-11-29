@@ -26,7 +26,7 @@ export function TaglineReveal({ text }: { text: string }) {
       <section
         ref={containerRef}
         aria-label="Core promise"
-        className="relative overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-warm)] py-16 sm:py-28"
+        className="relative overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-16 sm:py-28"
       >
         <WarmBg />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
@@ -40,7 +40,7 @@ export function TaglineReveal({ text }: { text: string }) {
     <section
       ref={containerRef}
       aria-label="Core promise"
-      className="relative overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-warm)] py-16 sm:py-28"
+      className="relative overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-16 sm:py-28"
     >
       <WarmBg />
 
