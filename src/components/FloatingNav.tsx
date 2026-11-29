@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowRight, Lightning, List, X } from "@phosphor-icons/react";
+import { useLenis } from "lenis/react";
 
 const NAV_LINKS = [
   { href: "#offers", label: "Services" },
@@ -11,9 +12,14 @@ const NAV_LINKS = [
 
 export function FloatingNav() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const lenis = useLenis();
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!menuOpen) {
+      lenis?.start();
+      return;
+    }
+    lenis?.stop();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
@@ -22,9 +28,10 @@ export function FloatingNav() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      lenis?.start();
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [menuOpen]);
+  }, [menuOpen, lenis]);
 
   return (
     <>

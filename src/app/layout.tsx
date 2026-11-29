@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { HERO_COPY } from "@/lib/content";
@@ -63,8 +64,10 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-[var(--bg-void)] text-[var(--text-primary)] antialiased pb-24 md:pb-0">
         <MotionProvider>
-          {children}
-          <StickyMobileBar />
+          <SmoothScrollProvider>
+            {children}
+            <StickyMobileBar />
+          </SmoothScrollProvider>
         </MotionProvider>
         <AnalyticsScripts />
       </body>
