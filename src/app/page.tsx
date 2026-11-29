@@ -32,6 +32,8 @@ import {
   VoidBg,
   WarmBg,
 } from "@/components/BackgroundLayers";
+import { VantaBackground } from "@/components/VantaBackground";
+import { LottieSparkBadge } from "@/components/LottieBackground";
 
 export default function HomePage() {
   return (
@@ -50,6 +52,7 @@ export default function HomePage() {
         {/* ── Hero 1: Software Integration ── */}
         <section className="relative overflow-hidden pb-16 pt-10 sm:pb-32 sm:pt-24">
           <HeroBg />
+          <VantaBackground variant="net" opacity={0.65} />
           <AmbientParticles />
 
           <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12">
@@ -57,8 +60,9 @@ export default function HomePage() {
             {/* Text side — staggered word + line reveals */}
             <StaggerParent className="space-y-7 lg:col-span-5" delay={0.1}>
               <StaggerChild>
-                <p className="caption-4 uppercase tracking-[0.2em] text-[var(--accent)]">
-                  Deep Iron Labs
+                <p className="caption-4 inline-flex items-center gap-2 uppercase tracking-[0.2em] text-[var(--accent)]">
+                  <LottieSparkBadge className="h-5 w-5" />
+                  <span>Deep Iron Labs</span>
                 </p>
               </StaggerChild>
 
@@ -89,6 +93,7 @@ export default function HomePage() {
         {/* ── Hero 2: Private AI ── */}
         <section className="relative overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-plate)] py-16 sm:py-32">
           <PlateBg flip />
+          <VantaBackground variant="halo" opacity={0.48} />
 
           <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12">
 
@@ -100,8 +105,9 @@ export default function HomePage() {
             {/* Text — stagger from right */}
             <StaggerParent className="space-y-7 lg:order-2 lg:col-span-5" delay={0.2}>
               <StaggerChild>
-                <p className="caption-4 uppercase tracking-[0.2em] text-[var(--accent)]">
-                  Private AI
+                <p className="caption-4 inline-flex items-center gap-2 uppercase tracking-[0.2em] text-[var(--accent)]">
+                  <LottieSparkBadge className="h-5 w-5" />
+                  <span>Private AI</span>
                 </p>
               </StaggerChild>
 
@@ -136,6 +142,7 @@ export default function HomePage() {
           className="relative scroll-mt-24 overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-14 sm:py-24"
         >
           <VoidBg />
+          <VantaBackground variant="dots" opacity={0.42} />
 
           <div className="relative z-10 mx-auto max-w-7xl space-y-10 px-4 sm:space-y-14 sm:px-8">
             <StaggerParent className="max-w-[680px] space-y-3">
@@ -191,6 +198,7 @@ export default function HomePage() {
           className="relative scroll-mt-24 overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-warm)] py-20 sm:py-32"
         >
           <WarmBg />
+          <VantaBackground variant="fog" opacity={0.7} />
 
           <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center space-y-10 px-4 text-center sm:px-8">
             <StaggerParent className="space-y-5 text-center">

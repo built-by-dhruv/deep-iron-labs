@@ -13,6 +13,10 @@ import {
 } from "@/components/MotionProvider";
 import { PlateBg, VoidBg } from "@/components/BackgroundLayers";
 import {
+  LottieOrbitalBackground,
+  LottieSparkBadge,
+} from "@/components/LottieBackground";
+import {
   McpBridgeIllustration,
   PrivateAiIllustration,
 } from "./OfferIllustrations";
@@ -33,6 +37,7 @@ export function OfferCards() {
           >
             {/* Per-section background */}
             {isSecond ? <PlateBg /> : <VoidBg />}
+            <LottieOrbitalBackground opacity={isSecond ? 0.55 : 0.7} />
 
             <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-4 sm:gap-12 sm:px-8 lg:grid-cols-12">
               {/* Illustration — scales in with blur */}
@@ -56,8 +61,9 @@ export function OfferCards() {
               >
                 <StaggerChild>
                   <div className="space-y-4">
-                    <p className="caption-4 uppercase tracking-widest text-[var(--accent)]">
-                      {offer.eyebrow}
+                    <p className="caption-4 inline-flex items-center gap-2 uppercase tracking-widest text-[var(--accent)]">
+                      <LottieSparkBadge className="h-4 w-4" />
+                      <span>{offer.eyebrow}</span>
                     </p>
                     <h2 className="heading-3 text-[var(--text-primary)]">
                       {offer.title}
