@@ -1,85 +1,105 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+  type MotionValue,
+} from "framer-motion";
+import { WarmBg } from "@/components/BackgroundLayers";
 
 export function TaglineReveal({ text }: { text: string }) {
   const words = text.split(" ");
-  const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
-  const [revealedCount, setRevealedCount] = useState(
-    prefersReduced ? words.length : 0
-  );
+  const containerRef = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
 
-  useEffect(() => {
-    if (prefersReduced) {
-      return;
-    }
+  /* Scroll-linked progress: 0 → 1 as the section crosses the viewport */
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 0.9", "end 0.3"],
+  });
 
-    let rafId: number | null = null;
-
-    const updateProgress = () => {
-      rafId = null;
-      const el = containerRef.current;
-      if (!el) return;
-
-      const rect = el.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-
-      // Start revealing when section top enters bottom 85% of viewport,
-      // finish by the time section top reaches 28% of viewport
-      const start = viewportHeight * 0.85;
-      const end = viewportHeight * 0.28;
-      const progress = Math.min(
-        1,
-        Math.max(0, (start - rect.top) / (start - end))
-      );
-
-      const nextCount = Math.round(progress * words.length);
-      setRevealedCount((prev) => (nextCount > prev ? nextCount : prev));
-    };
-
-    const onScroll = () => {
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(updateProgress);
-    };
-
-    rafId = window.requestAnimationFrame(updateProgress);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
-    };
-  }, [prefersReduced, words.length]);
+  if (reduced) {
+    return (
+      <section
+        ref={containerRef}
+        aria-label="Core promise"
+        className="relative overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-warm)] py-16 sm:py-28"
+      >
+        <WarmBg />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
+          <p className="heading-2 max-w-[820px] text-[var(--text-primary)]">{text}</p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
+      ref={containerRef}
       aria-label="Core promise"
-      className="border-t border-[var(--border-dim)] bg-[var(--bg-warm)] py-14 sm:py-24"
+      className="relative overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-warm)] py-16 sm:py-28"
     >
-      <div ref={containerRef} className="mx-auto max-w-7xl px-4 sm:px-8">
-        <p className="heading-3 max-w-[780px] leading-tight">
-          {words.map((word, index) => {
-            const isRevealed = prefersReduced || index < revealedCount;
-            return (
-              <span
-                key={`${word}-${index}`}
-                className={`inline-block transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  isRevealed
-                    ? "text-[var(--text-primary)] opacity-100"
-                    : "text-[var(--text-primary)] opacity-25"
-                }`}
-              >
-                {word}
-                {index < words.length - 1 ? "\u00A0" : ""}
-              </span>
-            );
-          })}
+      <WarmBg />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
+        <p className="heading-2 max-w-[820px] leading-[1.15]" aria-label={text}>
+          {words.map((word, i) => (
+            <TaglineWord
+              key={i}
+              word={word}
+              index={i}
+              total={words.length}
+              progress={scrollYProgress}
+            />
+          ))}
         </p>
       </div>
     </section>
+  );
+}
+
+function TaglineWord({
+  word,
+  index,
+  total,
+  progress,
+}: {
+  word: string;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+}) {
+  /* Each word reveals across its own slice of the scroll range */
+  const start = index / total;
+  const end = Math.min((index + 1.2) / total, 1);
+
+  const opacity = useTransform(progress, [start, end], [0.12, 1]);
+  const blurPx = useTransform(progress, [start, end], [8, 0]);
+  const y = useTransform(progress, [start, end], [20, 0]);
+  const color = useTransform(
+    progress,
+    [start, end],
+    ["#8b6a2a", "#ffffff"]
+  );
+
+  return (
+    <motion.span
+      aria-hidden="true"
+      className="inline-block"
+      style={{ opacity, y, color }}
+    >
+      <motion.span
+        style={{
+          display: "inline-block",
+          filter: useTransform(blurPx, (v: number) => `blur(${v}px)`),
+        }}
+      >
+        {word}
+        {index < total - 1 ? "\u00A0" : ""}
+      </motion.span>
+    </motion.span>
   );
 }

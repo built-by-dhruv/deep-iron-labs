@@ -290,6 +290,55 @@ body {
   }
 }
 
+/* ─── Magic: Gradient text shimmer for accent labels ─── */
+@keyframes shimmer-text {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer-gold {
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    var(--accent-soft) 40%,
+    var(--accent) 60%,
+    var(--accent-hover) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 3s linear infinite;
+}
+
+/* ─── Magic: Float keyframe for subtle illustration lift ─── */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+.float-anim {
+  animation: float-y 5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+/* ─── Magic: Glow pulse for accent dots and nodes ─── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,162,78,0); }
+  50%       { box-shadow: 0 0 16px 4px rgba(201,162,78,0.35); }
+}
+
+/* ─── Freeze all CSS animations for reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-gold { animation: none; }
+  .float-anim   { animation: none; }
+  svg animate,
+  svg animateTransform,
+  svg animateMotion {
+    animation-play-state: paused;
+    /* SMIL freeze via display-trick: not 100% supported, best effort */
+  }
+}
+
 /* ─── Forced Colors ─── */
 @media (forced-colors: active) {
   :where(a:any-link, button, summary):focus-visible {
