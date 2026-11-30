@@ -58,7 +58,7 @@ export function StickyMobileBar() {
     };
   }, []);
 
-  const hideMobileBar = finalCtaVisible || footerVisible || menuOpen;
+  const hideMobileBar = !pastHero || finalCtaVisible || footerVisible || menuOpen;
   const showDesktopPill = pastHero && !finalCtaVisible;
 
   return (

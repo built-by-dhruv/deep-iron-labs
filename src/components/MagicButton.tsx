@@ -38,7 +38,7 @@ export function MagicButton({
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackCtaEvent("cta_whatsapp", `hero_${variant}`)}
-        className={`inline-flex items-center gap-2.5 rounded-lg border border-[var(--border-mid)] bg-[var(--bg-plate)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent-soft)] ${base} ${className}`}
+        className={`inline-flex items-center justify-center gap-2.5 rounded-lg border border-[var(--border-mid)] bg-[var(--bg-plate)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent-soft)] ${base} ${className}`}
       >
         <span>{label}</span>
         <ArrowRight weight="bold" aria-hidden className="h-3.5 w-3.5" />
@@ -52,7 +52,7 @@ export function MagicButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackCtaEvent("cta_whatsapp", `hero_${variant}`)}
-      className={`group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg border border-[var(--border-mid)] bg-[var(--bg-plate)] text-[var(--text-primary)] ${base} ${className}`}
+      className={`group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-lg border border-[var(--border-mid)] bg-[var(--bg-plate)] text-[var(--text-primary)] ${base} ${className}`}
       whileHover={{ borderColor: "rgba(201,162,78,0.7)" }}
       whileTap={{ scale: 0.96 }}
       transition={{ type: "spring", damping: 20, stiffness: 300 }}
@@ -128,7 +128,7 @@ export function GoldButton({
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackCtaEvent("cta_whatsapp", `offer_${variant}`)}
-        className={`inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] ${base} ${className}`}
+        className={`inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] ${base} ${className}`}
       >
         {icon}
         <span>{label}</span>
@@ -142,7 +142,7 @@ export function GoldButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackCtaEvent("cta_whatsapp", `offer_${variant}`)}
-      className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-lg bg-[var(--accent)] text-[var(--accent-ink)] ${base} ${className}`}
+      className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg bg-[var(--accent)] text-[var(--accent-ink)] ${base} ${className}`}
       whileHover={{ backgroundColor: "var(--accent-hover)" }}
       whileTap={{ scale: 0.96 }}
       transition={{ type: "spring", damping: 20, stiffness: 300 }}
