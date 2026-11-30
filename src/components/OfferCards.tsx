@@ -27,17 +27,19 @@ export function OfferCards() {
           <section
             key={offer.id}
             id={idx === 0 ? "offers" : "private-ai"}
-            className="relative scroll-mt-24 overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-14 sm:py-28"
+            className="relative overflow-clip border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-10 sm:py-28"
           >
             {/* Unified section background */}
             {isSecond ? <PlateBg /> : <VoidBg />}
 
             <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
-              <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-12">
+              <div className="grid items-center gap-6 sm:gap-12 lg:grid-cols-12">
                   {/* Illustration — scales in with blur */}
                   <ScaleIn
                     delay={0.1}
-                    className={isSecond ? "lg:order-2 lg:col-span-5" : "lg:col-span-5"}
+                    className={`order-2 lg:col-span-5 ${
+                      isSecond ? "lg:order-2" : "lg:order-1"
+                    }`}
                   >
                     {offer.id === "private-ai" ? (
                       <PrivateAiIllustration />
@@ -49,8 +51,8 @@ export function OfferCards() {
                   {/* Text — stagger children */}
                   <StaggerParent
                     delay={0.15}
-                    className={`space-y-6 ${
-                      isSecond ? "lg:order-1 lg:col-span-7" : "lg:col-span-7"
+                    className={`order-1 space-y-4 sm:space-y-6 lg:col-span-7 ${
+                      isSecond ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
                     <StaggerChild>
@@ -84,7 +86,11 @@ export function OfferCards() {
                       )}
 
                       {outcomeLine && (
-                        <div className="max-w-[54ch] rounded-xl border border-[var(--border-mid)] border-l-2 border-l-[var(--accent)] bg-[var(--bg-raised)]/65 px-4 py-3">
+                        <div className="flex max-w-[54ch] items-stretch gap-3 rounded-xl border border-[var(--border-mid)] bg-[var(--bg-raised)]/65 px-4 py-3">
+                          <span
+                            aria-hidden="true"
+                            className="w-0.5 shrink-0 rounded-full bg-[var(--accent)]"
+                          />
                           <p className="body-2 text-[var(--text-primary)]">
                             {outcomeLine}
                           </p>

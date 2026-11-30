@@ -1,8 +1,8 @@
 export function PrivateAiIllustration() {
   return (
-    <div aria-hidden="true" className="w-full select-none">
+    <div aria-hidden="true" className="mx-auto w-full max-w-[260px] select-none sm:max-w-[320px] lg:max-w-[400px]">
       <svg
-        viewBox="0 0 320 160"
+        viewBox="48 4 224 152"
         className="h-auto w-full"
         role="img"
         aria-label="Abstract 2D illustration of protected company documents"
@@ -13,7 +13,7 @@ export function PrivateAiIllustration() {
             <stop offset="100%" stopColor="#c9a24e" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <circle cx="160" cy="80" r="76" fill="url(#offer-glow-1)" />
+        <circle cx="160" cy="80" r="74" fill="url(#offer-glow-1)" />
 
         {/* Concentric vault rings */}
         <circle cx="160" cy="80" r="64" fill="none" stroke="#2a2a2a" strokeWidth="1.25" />
@@ -51,9 +51,9 @@ export function PrivateAiIllustration() {
 
 export function McpBridgeIllustration() {
   return (
-    <div aria-hidden="true" className="w-full select-none">
+    <div aria-hidden="true" className="mx-auto w-full max-w-[260px] select-none sm:max-w-[320px] lg:max-w-none">
       <svg
-        viewBox="0 0 320 160"
+        viewBox="48 16 224 128"
         className="h-auto w-full"
         role="img"
         aria-label="Abstract 2D illustration of AI linking with software modules"
@@ -64,7 +64,7 @@ export function McpBridgeIllustration() {
             <stop offset="100%" stopColor="#c9a24e" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <circle cx="160" cy="80" r="76" fill="url(#offer-glow-2)" />
+        <circle cx="160" cy="80" r="62" fill="url(#offer-glow-2)" />
 
         {/* Left orbit (AI) */}
         <g transform="translate(104, 80)">

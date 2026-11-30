@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Lightning, List, X } from "@phosphor-icons/react";
 import { useLenis } from "lenis/react";
 
@@ -14,6 +14,7 @@ const NAV_LINKS = [
 export function FloatingNav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const lenis = useLenis();
 
   const handleMobileNavClick = () => {
@@ -72,7 +73,10 @@ export function FloatingNav() {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
@@ -84,7 +88,7 @@ export function FloatingNav() {
 
   return (
     <>
-      <header className="sticky top-3 z-40 mx-auto w-[calc(100%-1.5rem)] max-w-[calc(100vw-1.5rem)] sm:top-4 sm:w-fit sm:px-2">
+      <header className="sticky top-3 z-50 mx-auto w-[calc(100%-1.5rem)] max-w-[calc(100vw-1.5rem)] sm:top-4 sm:w-fit sm:px-2">
         <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border-dim)] bg-[#181818]/85 px-3 py-2 backdrop-blur-xl sm:justify-start sm:gap-6 sm:px-4">
           <a
             href="#top"
@@ -137,6 +141,7 @@ export function FloatingNav() {
             </a>
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
@@ -166,11 +171,15 @@ export function FloatingNav() {
       {/* Mobile full-height menu panel */}
       <div
         id="mobile-nav-panel"
+        role={menuOpen ? "dialog" : undefined}
+        aria-modal={menuOpen ? "true" : undefined}
+        aria-label={menuOpen ? "Mobile navigation" : undefined}
         aria-hidden={!menuOpen}
-        className={`fixed inset-0 z-30 flex flex-col justify-center bg-[#181818]/95 px-8 backdrop-blur-2xl transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+        inert={!menuOpen}
+        className={`fixed inset-0 z-40 flex flex-col justify-center bg-[#181818]/95 px-8 backdrop-blur-2xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
           menuOpen
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
+            ? "pointer-events-auto visible opacity-100"
+            : "pointer-events-none invisible opacity-0"
         }`}
       >
         <nav aria-label="Mobile navigation" className="flex flex-col gap-3">

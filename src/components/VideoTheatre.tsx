@@ -131,7 +131,7 @@ export function VideoTheatre({
                   onKeyDown={(e) => handlePlaylistKeyDown(e, index)}
                   aria-current={isCurrent ? "true" : undefined}
                   aria-pressed={isCurrent}
-                  className={`flex min-h-16 w-full flex-col items-start justify-between gap-2.5 px-4 py-4 text-left transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:flex-row sm:gap-3 ${
+                  className={`flex min-h-16 w-full flex-col items-start justify-between gap-2.5 px-4 py-3 text-left transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:flex-row sm:gap-3 sm:py-4 ${
                     isCurrent
                       ? "bg-[var(--bg-raised)]"
                       : "hover:bg-[var(--bg-raised)]/60"
@@ -163,7 +163,7 @@ export function VideoTheatre({
                       </p>
                     </div>
                   </div>
-                  <span className="ml-5 shrink-0 rounded-md border border-[var(--border-dim)] bg-[var(--bg-void)] px-2 py-1 caption-4 text-[var(--accent-soft)] sm:ml-0">
+                  <span className="ml-9 shrink-0 rounded-md border border-[var(--border-dim)] bg-[var(--bg-void)] px-2 py-1 caption-4 text-[var(--accent-soft)] sm:ml-0">
                     {video.useFor}
                   </span>
                 </button>

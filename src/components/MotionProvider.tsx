@@ -13,12 +13,8 @@
 import {
   motion,
   useReducedMotion,
-  useInView,
-  useSpring,
-  useTransform,
-  MotionValue,
 } from "framer-motion";
-import { useRef, useEffect, useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 /* ─── Shared easing ─── */
 const SPRING = { type: "spring" as const, damping: 28, stiffness: 220 };

@@ -62,7 +62,7 @@ export default function RootLayout({
       <head>
         <meta name="color-scheme" content="dark" />
       </head>
-      <body className="min-h-screen bg-[var(--bg-void)] text-[var(--text-primary)] antialiased pb-24 md:pb-0">
+      <body className="min-h-screen bg-[var(--bg-void)] text-[var(--text-primary)] antialiased">
         <MotionProvider>
           <SmoothScrollProvider>
             {children}

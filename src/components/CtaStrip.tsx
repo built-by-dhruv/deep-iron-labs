@@ -115,7 +115,7 @@ export function CtaStrip({
 }: CtaStripProps) {
   return (
     <div
-      className={`flex flex-col gap-5 ${
+      className={`flex flex-col gap-4 sm:gap-5 ${
         centered ? "items-center text-center" : "items-start"
       } ${className}`}
     >

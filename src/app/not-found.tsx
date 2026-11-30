@@ -3,7 +3,7 @@ import { ArrowLeft } from "@phosphor-icons/react/dist/ssr";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg-void)] px-6 py-24 text-center">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg-void)] px-6 py-12 text-center sm:py-24">
       <div className="max-w-md space-y-6 rounded-2xl border border-[var(--border-dim)] bg-[var(--bg-plate)] p-8">
         <p className="caption-4 text-[var(--accent)]">404</p>
         <h1 className="heading-4 text-[var(--text-primary)]">

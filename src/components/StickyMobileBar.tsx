@@ -7,6 +7,8 @@ import { getCallHref, getWhatsAppHref, trackCtaEvent } from "@/lib/contact";
 export function StickyMobileBar() {
   const [pastHero, setPastHero] = useState(false);
   const [finalCtaVisible, setFinalCtaVisible] = useState(false);
+  const [footerVisible, setFooterVisible] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -16,23 +18,47 @@ export function StickyMobileBar() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     const finalCta = document.getElementById("final-cta");
+    const footer = document.querySelector("footer");
     let observer: IntersectionObserver | undefined;
-    if (finalCta) {
+    if (finalCta || footer) {
       observer = new IntersectionObserver(
-        ([entry]) => {
-          setFinalCtaVisible(entry.isIntersecting);
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.target === finalCta) {
+              setFinalCtaVisible(entry.isIntersecting);
+            } else if (entry.target === footer) {
+              setFooterVisible(entry.isIntersecting);
+            }
+          }
         },
         { threshold: 0.05 }
       );
-      observer.observe(finalCta);
+      if (finalCta) observer.observe(finalCta);
+      if (footer) observer.observe(footer);
+    }
+
+    const navPanel = document.getElementById("mobile-nav-panel");
+    let menuObserver: MutationObserver | undefined;
+    if (navPanel) {
+      const syncMenuState = () => {
+        setMenuOpen(navPanel.getAttribute("aria-hidden") === "false");
+      };
+      syncMenuState();
+      menuObserver = new MutationObserver(syncMenuState);
+      menuObserver.observe(navPanel, {
+        attributes: true,
+        attributeFilter: ["aria-hidden"],
+      });
     }
 
     return () => {
       window.removeEventListener("scroll", onScroll);
       observer?.disconnect();
+      menuObserver?.disconnect();
     };
   }, []);
 
+  const hideMobileBar = finalCtaVisible || footerVisible || menuOpen;
   const showDesktopPill = pastHero && !finalCtaVisible;
 
   return (
@@ -40,7 +66,13 @@ export function StickyMobileBar() {
       <div
         role="region"
         aria-label="Quick contact actions"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--border-dim)] bg-[#181818]/95 px-3 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.45)] backdrop-blur-xl md:hidden"
+        aria-hidden={hideMobileBar}
+        inert={hideMobileBar}
+        className={`fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border-dim)] bg-[#181818]/95 px-3 py-3 shadow-[0_-8px_24px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+          hideMobileBar
+            ? "pointer-events-none translate-y-full opacity-0"
+            : "pointer-events-auto translate-y-0 opacity-100"
+        }`}
       >
         <div className="mx-auto grid max-w-lg grid-cols-2 gap-2.5 pb-[env(safe-area-inset-bottom)] sm:gap-3">
           <a

@@ -1,8 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import {
   motion,
+  useMotionValue,
+  useMotionValueEvent,
   useScroll,
   useTransform,
   useReducedMotion,
@@ -15,10 +17,26 @@ export function TaglineReveal({ text }: { text: string }) {
   const containerRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
 
-  /* Scroll-linked progress: 0 → 1 as the section crosses the viewport */
+  /* Scroll-linked progress: 0 → 1 as the section enters the center of the viewport */
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 0.9", "end 0.3"],
+    offset: ["start 0.9", "start 0.45"],
+  });
+
+  /* Latch progress to its maximum reached value so words stay lit once revealed */
+  const latchedProgress = useMotionValue(0);
+
+  useEffect(() => {
+    const initial = scrollYProgress.get();
+    if (initial > latchedProgress.get()) {
+      latchedProgress.set(initial);
+    }
+  }, [scrollYProgress, latchedProgress]);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (latest > latchedProgress.get()) {
+      latchedProgress.set(latest);
+    }
   });
 
   if (reduced) {
@@ -26,7 +44,7 @@ export function TaglineReveal({ text }: { text: string }) {
       <section
         ref={containerRef}
         aria-label="Core promise"
-        className="relative overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-16 sm:py-28"
+        className="relative overflow-clip border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-10 sm:py-28"
       >
         <WarmBg />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
@@ -40,7 +58,7 @@ export function TaglineReveal({ text }: { text: string }) {
     <section
       ref={containerRef}
       aria-label="Core promise"
-      className="relative overflow-hidden border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-16 sm:py-28"
+      className="relative overflow-clip border-t border-[var(--border-dim)] bg-[var(--bg-void)] py-10 sm:py-28"
     >
       <WarmBg />
 
@@ -52,7 +70,7 @@ export function TaglineReveal({ text }: { text: string }) {
               word={word}
               index={i}
               total={words.length}
-              progress={scrollYProgress}
+              progress={latchedProgress}
             />
           ))}
         </p>
@@ -77,7 +95,6 @@ function TaglineWord({
   const end = Math.min((index + 1.2) / total, 1);
 
   const opacity = useTransform(progress, [start, end], [0.22, 1]);
-  const y = useTransform(progress, [start, end], [16, 0]);
   const color = useTransform(
     progress,
     [start, end],
@@ -88,7 +105,7 @@ function TaglineWord({
     <motion.span
       aria-hidden="true"
       className="inline-block"
-      style={{ opacity, y, color }}
+      style={{ opacity, color }}
     >
       {word}
       {index < total - 1 ? "\u00A0" : ""}

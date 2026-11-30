@@ -43,6 +43,7 @@ html {
   background-color: var(--bg-void);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  scroll-padding-top: 5.5rem;
 }
 
 body {

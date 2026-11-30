@@ -8,7 +8,7 @@ export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
         <details
           key={item.id}
           open={idx === 0}
-          className="faq-item group rounded-xl px-4 transition-colors duration-200 open:border-l-2 open:border-l-[var(--accent)] open:bg-[var(--bg-raised)]/45"
+          className="faq-item group px-3 transition-colors duration-200 open:border-l-2 open:border-l-[var(--accent)] open:bg-[var(--bg-raised)]/45 sm:px-4"
         >
           <summary className="faq-summary title-2 flex min-h-14 cursor-pointer items-center justify-between gap-4 rounded-lg py-5 text-left text-[var(--text-primary)] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[var(--accent-soft)]">
             <span>{item.question}</span>
@@ -18,7 +18,7 @@ export function FaqAccordion({ items }: { items: readonly FaqItem[] }) {
               className="faq-chevron h-4 w-4 shrink-0 text-[var(--accent)]"
             />
           </summary>
-          <div className="pb-6 pr-8">
+          <div className="pb-5 pr-4 sm:pb-6 sm:pr-8">
             <p className="body-3 max-w-[60ch] text-[var(--text-secondary)]">
               {item.answer}
             </p>
