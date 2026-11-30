@@ -24,6 +24,7 @@ export function VantaBackground({
 
   useEffect(() => {
     if (prefersReduced) return;
+    if (window.matchMedia("(max-width: 767px), (pointer: coarse)").matches) return;
     const el = containerRef.current;
     if (!el) return;
 
@@ -47,7 +48,7 @@ export function VantaBackground({
             el,
             THREE: threeShim,
             mouseControls: true,
-            touchControls: true,
+            touchControls: false,
             gyroControls: false,
             minHeight: 200,
             minWidth: 200,
@@ -69,7 +70,7 @@ export function VantaBackground({
             el,
             THREE: threeShim,
             mouseControls: true,
-            touchControls: true,
+            touchControls: false,
             gyroControls: false,
             minHeight: 200,
             minWidth: 200,
@@ -89,7 +90,7 @@ export function VantaBackground({
             el,
             THREE: threeShim,
             mouseControls: true,
-            touchControls: true,
+            touchControls: false,
             gyroControls: false,
             minHeight: 200,
             minWidth: 200,
@@ -110,7 +111,7 @@ export function VantaBackground({
             el,
             THREE: threeShim,
             mouseControls: true,
-            touchControls: true,
+            touchControls: false,
             gyroControls: false,
             minHeight: 200,
             minWidth: 200,

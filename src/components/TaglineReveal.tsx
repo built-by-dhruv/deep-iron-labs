@@ -76,9 +76,8 @@ function TaglineWord({
   const start = index / total;
   const end = Math.min((index + 1.2) / total, 1);
 
-  const opacity = useTransform(progress, [start, end], [0.12, 1]);
-  const blurPx = useTransform(progress, [start, end], [8, 0]);
-  const y = useTransform(progress, [start, end], [20, 0]);
+  const opacity = useTransform(progress, [start, end], [0.22, 1]);
+  const y = useTransform(progress, [start, end], [16, 0]);
   const color = useTransform(
     progress,
     [start, end],
@@ -91,15 +90,8 @@ function TaglineWord({
       className="inline-block"
       style={{ opacity, y, color }}
     >
-      <motion.span
-        style={{
-          display: "inline-block",
-          filter: useTransform(blurPx, (v: number) => `blur(${v}px)`),
-        }}
-      >
-        {word}
-        {index < total - 1 ? "\u00A0" : ""}
-      </motion.span>
+      {word}
+      {index < total - 1 ? "\u00A0" : ""}
     </motion.span>
   );
 }

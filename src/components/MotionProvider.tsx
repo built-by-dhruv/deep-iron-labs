@@ -47,7 +47,7 @@ export function FadeUp({
       className={className}
       initial={{ opacity: 0, y: distance }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ ...SPRING, delay, opacity: { duration: 0.5, ease: EASE_OUT, delay } }}
     >
       {children}
@@ -65,11 +65,10 @@ const staggerContainer = {
   },
 };
 const staggerItem = {
-  hidden: { opacity: 0, y: 36, filter: "blur(4px)" },
+  hidden: { opacity: 0, y: 28 },
   show: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: { ...SPRING, opacity: { duration: 0.4, ease: EASE_OUT } },
   },
 };
@@ -92,7 +91,7 @@ export function StaggerParent({
       variants={{ ...staggerContainer, show: { ...staggerContainer.show, transition: { ...staggerContainer.show.transition, delayChildren: delay } } }}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: "some" }}
     >
       {children}
     </motion.div>
@@ -190,14 +189,13 @@ export function ScaleIn({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, scale, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.2 }}
+      initial={{ opacity: 0, scale }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
         ...SPRING,
         delay,
         opacity: { duration: 0.5, ease: EASE_OUT, delay },
-        filter: { duration: 0.6, ease: EASE_OUT, delay },
       }}
     >
       {children}
@@ -230,14 +228,13 @@ export function SlideIn({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, [axis]: sign * distance, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, [axis]: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.15 }}
+      initial={{ opacity: 0, [axis]: sign * distance }}
+      whileInView={{ opacity: 1, [axis]: 0 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
         ...SPRING,
         delay,
         opacity: { duration: 0.45, ease: EASE_OUT, delay },
-        filter: { duration: 0.55, ease: EASE_OUT, delay },
       }}
     >
       {children}

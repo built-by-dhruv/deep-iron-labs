@@ -16,6 +16,12 @@ export function FloatingNav() {
   const [activeHref, setActiveHref] = useState<string | null>(null);
   const lenis = useLenis();
 
+  const handleMobileNavClick = () => {
+    document.body.style.overflow = "";
+    lenis?.start();
+    setMenuOpen(false);
+  };
+
   useEffect(() => {
     const sectionIds = NAV_LINKS.map((item) => item.href.slice(1));
     const visibleMap = new Map<string, boolean>();
@@ -175,7 +181,7 @@ export function FloatingNav() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "location" : undefined}
-                onClick={() => setMenuOpen(false)}
+                onClick={handleMobileNavClick}
                 style={{
                   transitionDelay: menuOpen ? `${Math.min(idx * 60, 240)}ms` : "0ms",
                 }}
@@ -202,7 +208,7 @@ export function FloatingNav() {
 
           <a
             href="#final-cta"
-            onClick={() => setMenuOpen(false)}
+            onClick={handleMobileNavClick}
             style={{
               transitionDelay: menuOpen ? "180ms" : "0ms",
             }}
