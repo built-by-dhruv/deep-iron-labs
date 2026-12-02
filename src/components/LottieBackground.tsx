@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useReducedMotion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 
 const Lottie = dynamic(() => import("lottie-react").then((m) => m.Lottie), {
   ssr: false,
@@ -384,7 +384,7 @@ export function LottieOrbitalBackground({
   className?: string;
   opacity?: number;
 }) {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useSafeReducedMotion();
   if (prefersReduced) return null;
 
   return (
@@ -404,7 +404,7 @@ export function LottieOrbitalBackground({
 }
 
 export function LottieSparkBadge({ className = "h-5 w-5" }: { className?: string }) {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useSafeReducedMotion();
 
   if (prefersReduced) {
     return (

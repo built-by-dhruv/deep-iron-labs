@@ -11,10 +11,11 @@
 "use client";
 
 import {
+  MotionConfig,
   motion,
-  useReducedMotion,
 } from "framer-motion";
 import { type ReactNode } from "react";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 
 /* ─── Shared easing ─── */
 const SPRING = { type: "spring" as const, damping: 28, stiffness: 220 };
@@ -35,7 +36,7 @@ export function FadeUp({
   delay?: number;
   distance?: number;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   if (reduced) return <div className={className}>{children}</div>;
 
   return (
@@ -78,7 +79,7 @@ export function StaggerParent({
   className?: string;
   delay?: number;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   if (reduced) return <div className={className}>{children}</div>;
 
   return (
@@ -101,7 +102,7 @@ export function StaggerChild({
   children: ReactNode;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   if (reduced) return <div className={className}>{children}</div>;
 
   return (
@@ -126,7 +127,7 @@ export function SplitReveal({
   delay?: number;
   stagger?: number;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const words = text.split(" ");
 
   if (reduced) return <span className={className}>{text}</span>;
@@ -179,7 +180,7 @@ export function ScaleIn({
   delay?: number;
   scale?: number;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   if (reduced) return <div className={className}>{children}</div>;
 
   return (
@@ -215,7 +216,7 @@ export function SlideIn({
   delay?: number;
   distance?: number;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   if (reduced) return <div className={className}>{children}</div>;
 
   const axis = direction === "left" || direction === "right" ? "x" : "y";
@@ -248,7 +249,7 @@ export function GlowCard({
   children: ReactNode;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   if (reduced) return <div className={className}>{children}</div>;
 
   return (
@@ -266,10 +267,13 @@ export function GlowCard({
 /* ═══════════════════════════════════════════════════════════════
    MotionProvider — global MotionConfig wrapper (used by layout.tsx)
 ═══════════════════════════════════════════════════════════════ */
-import { MotionConfig } from "framer-motion";
-
 export function MotionProvider({ children }: { children: ReactNode }) {
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  const reduced = useSafeReducedMotion();
+  return (
+    <MotionConfig reducedMotion={reduced ? "always" : "never"}>
+      {children}
+    </MotionConfig>
+  );
 }
 
 /* ═══════════════════════════════════════════════════════════════

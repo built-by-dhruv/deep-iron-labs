@@ -8,9 +8,10 @@
  */
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight } from "@phosphor-icons/react";
 import { getWhatsAppHref, trackCtaEvent } from "@/lib/contact";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 
 export function MagicButton({
   label,
@@ -23,7 +24,7 @@ export function MagicButton({
   size?: "md" | "lg";
   className?: string;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const href = getWhatsAppHref(variant);
 
   const base =
@@ -113,7 +114,7 @@ export function GoldButton({
   size?: "md" | "lg";
   className?: string;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
   const href = getWhatsAppHref(variant);
 
   const base =

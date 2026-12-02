@@ -7,15 +7,15 @@ import {
   useMotionValueEvent,
   useScroll,
   useTransform,
-  useReducedMotion,
   type MotionValue,
 } from "framer-motion";
 import { WarmBg } from "@/components/BackgroundLayers";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 
 export function TaglineReveal({ text }: { text: string }) {
   const words = text.split(" ");
   const containerRef = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
 
   /* Scroll-linked progress: 0 → 1 as the section enters the center of the viewport */
   const { scrollYProgress } = useScroll({

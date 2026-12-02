@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 
 export type VantaVariant = "net" | "fog" | "halo" | "dots";
 
@@ -20,10 +20,11 @@ export function VantaBackground({
   opacity?: number;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useSafeReducedMotion();
 
   useEffect(() => {
     if (prefersReduced) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (window.matchMedia("(max-width: 767px), (pointer: coarse)").matches) return;
     const el = containerRef.current;
     if (!el) return;

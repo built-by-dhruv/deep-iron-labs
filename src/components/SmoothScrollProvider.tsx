@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore, type ReactNode } from "react";
 import { ReactLenis } from "lenis/react";
-import { useReducedMotion } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 import "lenis/dist/lenis.css";
 
 const subscribeCoarsePointer = (onChange: () => void) => {
@@ -17,7 +17,7 @@ const getCoarsePointerSnapshot = () =>
 const getServerCoarsePointerSnapshot = () => true;
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useSafeReducedMotion();
   const isTouchDevice = useSyncExternalStore(
     subscribeCoarsePointer,
     getCoarsePointerSnapshot,

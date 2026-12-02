@@ -1,10 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll } from "framer-motion";
+import { motion, useScroll } from "framer-motion";
+import { useSafeReducedMotion } from "@/lib/useSafeReducedMotion";
 
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
 
   return (
     <div
